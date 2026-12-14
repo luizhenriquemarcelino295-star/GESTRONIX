@@ -1,0 +1,104 @@
+/* Gestronix — tema (tokens claro/escuro) + visual moderno. Carregado depois de style.css. */
+:root {
+  --bg:#f4f6fa; --surface:#ffffff; --surface-2:#f1f5f9; --surface-3:#e6ecf3;
+  --text:#1b2433; --text-2:#546e7a; --text-3:#586c79; --border:#e3e8ef; --border-strong:#cfd8dc;
+  --primary:#0066cc; --primary-text:#0066cc; --primary-soft:#e8f1fb;
+  --ok:#2e7d32; --ok-bg:#d4edda; --ok-text:#155724;
+  --warn-bg:#fff3cd; --warn-text:#664d03;
+  --danger:#c62828; --danger-bg:#fdecea; --danger-text:#721c24;
+  --raio:12px; --raio-sm:8px; --sombra:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.08); --sombra-lg:0 12px 32px rgba(16,24,40,.14);
+  --header-h:64px; color-scheme:light;
+}
+:root[data-theme="dark"] {
+  --bg:#0f1520; --surface:#161e2d; --surface-2:#1c2638; --surface-3:#26324a;
+  --text:#e6ebf5; --text-2:#a9b4c8; --text-3:#8e9ab1; --border:#2a364d; --border-strong:#3a4a68;
+  --primary:#0066cc; --primary-text:#6db3ff; --primary-soft:#12305a;
+  --ok:#5fcf86; --ok-bg:#123325; --ok-text:#7ddf9f;
+  --warn-bg:#3a2f10; --warn-text:#f5c451;
+  --danger:#ff7b7b; --danger-bg:#3d1b1f; --danger-text:#ff9a9a;
+  --sombra:0 1px 2px rgba(0,0,0,.4); --sombra-lg:0 12px 32px rgba(0,0,0,.55); color-scheme:dark;
+}
+
+/* ---------- Estrutura moderna ---------- */
+body { background:var(--bg); color:var(--text); padding:0; display:block; font-family:Inter,'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif; -webkit-font-smoothing:antialiased; }
+.container { max-width:none; border-radius:0; box-shadow:none; background:var(--bg); overflow:visible; min-height:100vh; }
+.header { position:sticky; top:0; z-index:50; height:var(--header-h); padding:0 24px; background:color-mix(in srgb,var(--surface) 92%,transparent); backdrop-filter:saturate(1.4) blur(10px); color:var(--text); border-bottom:1px solid var(--border); }
+.logo-section { gap:14px; }
+.logo-img { height:38px; width:auto; display:block; }
+.logo-claro { display:block; } .logo-escuro { display:none; }
+:root[data-theme="dark"] .logo-claro { display:none; } :root[data-theme="dark"] .logo-escuro { display:block; }
+.logo-tag { font-size:11.5px; color:var(--text-3); padding-left:14px; border-left:1px solid var(--border); line-height:1.3; max-width:190px; }
+.user-info { gap:8px; color:var(--text); font-size:13px; }
+.user-info #empresaNome { color:var(--text-2); }
+.user-info button { background:var(--surface); color:var(--text); border:1px solid var(--border-strong); padding:7px 12px; border-radius:var(--raio-sm); font-weight:500; transition:background .15s,border-color .15s; }
+.user-info button:hover { background:var(--surface-2); }
+.tema-btn { width:36px; height:36px; padding:0 !important; display:inline-grid; place-items:center; border-radius:50% !important; }
+.tema-btn svg { width:18px; height:18px; }
+.tema-btn .ic-sol { display:none; } :root[data-theme="dark"] .tema-btn .ic-sol { display:block; } :root[data-theme="dark"] .tema-btn .ic-lua { display:none; }
+.main-content { min-height:calc(100vh - var(--header-h)); }
+@media (min-width:769px) { .mn-sidebar { top:var(--header-h) !important; height:calc(100vh - var(--header-h)) !important; max-height:none !important; } }
+.mn-hamb { background:var(--surface) !important; color:var(--text) !important; border:1px solid var(--border-strong) !important; }
+.content { background:var(--bg); padding:28px 32px; }
+.content > .page > h2, .page > h2 { font-size:22px; font-weight:700; letter-spacing:-.01em; color:var(--text); }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline:2px solid var(--primary-text); outline-offset:2px; }
+input, select, textarea { background:var(--surface); color:var(--text); border-color:var(--border-strong); border-radius:var(--raio-sm); }
+input::placeholder, textarea::placeholder { color:var(--text-3); }
+input:focus, select:focus, textarea:focus { border-color:var(--primary-text); box-shadow:0 0 0 3px color-mix(in srgb,var(--primary-text) 22%,transparent); outline:none; }
+table { border-radius:var(--raio-sm); }
+.btn, button.btn { border-radius:var(--raio-sm); }
+.container [class*="card"] { border-radius:var(--raio); }
+.modal-content, .bi-modal { background:var(--surface); color:var(--text); border-radius:var(--raio); box-shadow:var(--sombra-lg); }
+@media (max-width:768px) { .header { padding:0 12px; } .logo-tag, .user-info #userEmail, .user-info #empresaNome { display:none; } .logo-img { height:32px; } .content { padding:16px 12px; } .user-info button:not(.tema-btn) { padding:6px 9px; font-size:12px; } }
+
+/* ---------- Login ---------- */
+.login-pagina { min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px; background:radial-gradient(1100px 600px at 15% -10%,color-mix(in srgb,#0066cc 14%,transparent),transparent),radial-gradient(900px 500px at 100% 110%,color-mix(in srgb,#00b3a4 12%,transparent),transparent),var(--bg); position:relative; }
+.login-pagina .tema-btn { position:absolute; top:16px; right:16px; background:var(--surface); color:var(--text); border:1px solid var(--border-strong); cursor:pointer; }
+.login-card { background:var(--surface); color:var(--text); padding:36px 34px; border-radius:18px; box-shadow:var(--sombra-lg); width:100%; max-width:420px; border:1px solid var(--border); }
+.login-logo { text-align:center; margin-bottom:26px; } .login-logo img { width:min(280px,82%); height:auto; margin:0 auto; }
+.login-campo { margin-bottom:16px; } .login-campo label { display:block; margin-bottom:6px; color:var(--text-2); font-weight:500; font-size:13px; }
+.login-campo input { width:100%; padding:11px 12px; border:1px solid var(--border-strong); border-radius:var(--raio-sm); font-size:14px; }
+.login-btn { width:100%; padding:11px; background:var(--primary); color:#fff; border:none; border-radius:var(--raio-sm); cursor:pointer; font-weight:600; font-size:14px; transition:filter .15s; }
+.login-btn:hover { filter:brightness(1.1); } .login-btn.sec { background:var(--surface-3); color:var(--text); margin-top:8px; }
+.login-msg { display:none; margin-bottom:15px; padding:10px 12px; border-radius:var(--raio-sm); font-size:13px; }
+.login-msg.erro { background:var(--danger-bg); color:var(--danger-text); } .login-msg.ok { background:var(--ok-bg); color:var(--ok-text); }
+.login-nota { text-align:center; font-size:12px; color:var(--text-3); margin-top:16px; }
+
+/* ---------- Ajustes do modo escuro: cores gravadas direto no HTML pelo JS ---------- */
+:root[data-theme="dark"] [style*="color:#666"], :root[data-theme="dark"] [style*="color: #666"], :root[data-theme="dark"] [style*="color:#555"], :root[data-theme="dark"] [style*="color: #555"], :root[data-theme="dark"] [style*="color:#444"], :root[data-theme="dark"] [style*="color:#777"], :root[data-theme="dark"] [style*="color:#607d8b"], :root[data-theme="dark"] [style*="color:#546e7a"] { color:var(--text-2) !important; }
+:root[data-theme="dark"] [style*="color:#888"], :root[data-theme="dark"] [style*="color:#999"], :root[data-theme="dark"] [style*="color:#90a4ae"], :root[data-theme="dark"] [style*="color:#78909c"], :root[data-theme="dark"] [style*="color:#aaa"] { color:var(--text-3) !important; }
+:root[data-theme="dark"] [style*="color:#333"], :root[data-theme="dark"] [style*="color:#222"], :root[data-theme="dark"] [style*="color:#263238"], :root[data-theme="dark"] [style*="color:#37474f"], :root[data-theme="dark"] [style*="color:#000"] { color:var(--text) !important; }
+:root[data-theme="dark"] [style*="color:#0066cc"], :root[data-theme="dark"] [style*="color: #0066cc"], :root[data-theme="dark"] [style*="color:#0052a3"], :root[data-theme="dark"] [style*="color:#1565c0"] { color:var(--primary-text) !important; }
+:root[data-theme="dark"] [style*="color:#2e7d32"], :root[data-theme="dark"] [style*="color:#1e7e34"], :root[data-theme="dark"] [style*="color:#155724"], :root[data-theme="dark"] [style*="color:#1b5e20"], :root[data-theme="dark"] [style*="color:green"] { color:var(--ok-text) !important; }
+:root[data-theme="dark"] [style*="color:#c62828"], :root[data-theme="dark"] [style*="color:#c0392b"], :root[data-theme="dark"] [style*="color:#b71c1c"], :root[data-theme="dark"] [style*="color:#721c24"], :root[data-theme="dark"] [style*="color:red"], :root[data-theme="dark"] [style*="color:#d32f2f"] { color:var(--danger-text) !important; }
+:root[data-theme="dark"] [style*="color:#9a6b00"], :root[data-theme="dark"] [style*="color:#b26a00"], :root[data-theme="dark"] [style*="color:#664d03"], :root[data-theme="dark"] [style*="color:#e65100"], :root[data-theme="dark"] [style*="color:#ef6c00"], :root[data-theme="dark"] [style*="color:#f57c00"] { color:var(--warn-text) !important; }
+:root[data-theme="dark"] [style*="background:#fff3cd"], :root[data-theme="dark"] [style*="background:#fff6d6"], :root[data-theme="dark"] [style*="background:#fff8e1"], :root[data-theme="dark"] [style*="background:#fffbe6"] { background:var(--warn-bg) !important; color:var(--warn-text) !important; }
+:root[data-theme="dark"] [style*="background:#fde8e8"], :root[data-theme="dark"] [style*="background:#fdecea"], :root[data-theme="dark"] [style*="background:#fdecec"], :root[data-theme="dark"] [style*="background:#ffebee"], :root[data-theme="dark"] [style*="background:#f8d7da"] { background:var(--danger-bg) !important; color:var(--danger-text) !important; }
+:root[data-theme="dark"] [style*="background:#e6f4ea"], :root[data-theme="dark"] [style*="background:#d4edda"], :root[data-theme="dark"] [style*="background:#e8f5e9"] { background:var(--ok-bg) !important; color:var(--ok-text) !important; }
+:root[data-theme="dark"] [style*="background:#eef4fb"], :root[data-theme="dark"] [style*="background:#e3f2fd"], :root[data-theme="dark"] [style*="background:#e8f1fb"] { background:var(--primary-soft) !important; color:var(--text) !important; }
+:root[data-theme="dark"] [style*="background:#fff;"], :root[data-theme="dark"] [style*="background:#fff\""], :root[data-theme="dark"] [style*="background:white"], :root[data-theme="dark"] [style*="background: white"], :root[data-theme="dark"] [style*="background:#ffffff"], :root[data-theme="dark"] [style*="background: #fff"] { background:var(--surface) !important; color:var(--text) !important; }
+:root[data-theme="dark"] [style*="background:#eef1f5"], :root[data-theme="dark"] [style*="background:#f5f5f5"], :root[data-theme="dark"] [style*="background:#f1f5f9"], :root[data-theme="dark"] [style*="background:#f8fafc"], :root[data-theme="dark"] [style*="background:#fafafa"], :root[data-theme="dark"] [style*="background:#eee"], :root[data-theme="dark"] [style*="background:#e0e0e0"], :root[data-theme="dark"] [style*="background:#eceff1"] { background:var(--surface-2) !important; color:var(--text) !important; }
+:root[data-theme="dark"] [style*="border:1px solid #ddd"], :root[data-theme="dark"] [style*="border:1px solid #e3e8ef"], :root[data-theme="dark"] [style*="border:1px solid #cfd8dc"], :root[data-theme="dark"] [style*="border:1px solid #eee"], :root[data-theme="dark"] [style*="border:1px solid #ccc"], :root[data-theme="dark"] [style*="border-top:1px solid #eee"], :root[data-theme="dark"] [style*="border-bottom:1px solid #eee"] { border-color:var(--border) !important; }
+:root[data-theme="dark"] img.thumb, :root[data-theme="dark"] .km-foto img { filter:brightness(.92); }
+
+/* Botões pequenos e cores de cartões que o JS define na hora: sempre com contraste */
+.btn-small[style*="background:#888"] { background:#6b6b6b !important; } .btn-small[style*="background:#607d8b"] { background:#4f6672 !important; }
+.btn-small[style*="background:#4caf50"] { background:#2e7d32 !important; }
+.card .number { filter:brightness(.82); } :root[data-theme="dark"] .card .number { filter:brightness(1.7) saturate(.9); }
+[style*="color:#888"], [style*="color:#999"], [style*="color:#777"], [style*="color: #888"] { color:var(--text-3) !important; }
+[style*="color:#9a6b00"], [style*="color:#b26a00"] { color:var(--warn-text) !important; }
+[style*="background:#fff4d6"] { background:var(--warn-bg) !important; color:var(--warn-text) !important; }
+:root[data-theme="dark"] [style*="background:#fff4d6"] { background:var(--warn-bg) !important; }
+
+/* No papel (impressão) o sistema continua claro */
+@media print {
+  :root, :root[data-theme="dark"] { --bg:#fff; --surface:#fff; --surface-2:#f1f5f9; --surface-3:#e6ecf3; --text:#1b2433; --text-2:#546e7a; --text-3:#586c79; --border:#e3e8ef; --border-strong:#cfd8dc; --primary-text:#0066cc; --primary-soft:#e8f1fb; --ok:#2e7d32; --ok-bg:#d4edda; --ok-text:#155724; --warn-bg:#fff3cd; --warn-text:#664d03; --danger:#c62828; --danger-bg:#fdecea; --danger-text:#721c24; color-scheme:light; }
+  .header, .tema-btn { position:static; backdrop-filter:none; } .tema-btn { display:none !important; }
+  .logo-claro { display:block !important; } .logo-escuro { display:none !important; }
+  [style*="color:#666"],[style*="color:#555"] { color:#546e7a !important; }
+}
+
+/* Celular: cabeçalho enxuto e ☰ visível mesmo se os ícones não carregarem */
+.mn-hamb i:empty::before { content:"☰"; font-style:normal; font-size:20px; line-height:1; }
+.user-info button { white-space:nowrap; }
+@media (max-width:520px) { .user-info button[onclick*="print"] { display:none; } .logo-img { height:28px; } .header { gap:8px; } }
+.mn-hamb { flex:none; padding:0; } .mn-hamb svg { width:22px !important; height:22px !important; flex:none; }
